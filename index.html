@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم حكايا</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff3d4,#111934);--card:light-dark(#fffbf2,#1a2650);--ink:light-dark(#3a2410,#f4eee2);--soft:light-dark(#7a5d3c,#aeb8d6);--line:light-dark(#f2d896,#2c3c6c);--acc:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+h1{font:800 34px/1.1 Tajawal,sans-serif;margin:0 0 4px}
+.sub{color:var(--soft);margin:0 0 20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+input,select{font:16px Tajawal,sans-serif;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:0 12px}
+button{font:700 16px Tajawal,sans-serif;min-height:46px;border-radius:12px;border:0;padding:0 18px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.login{max-width:400px;margin:8vh auto;display:grid;gap:10px}
+.err{color:#e2503a;min-height:1.4em;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.stat b{display:block;font:800 40px/1 Tajawal,sans-serif}.stat span{color:var(--soft)}
+.stat.plus b{color:var(--acc)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}.bar input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--soft);font-weight:700;font-size:14px}
+td.mail{direction:ltr;text-align:right;overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--bg)}
+.pill.premium{background:#ffe2b8;color:#7a3c00}.pill.plus{background:var(--acc);color:#fff}
+.edit{display:flex;gap:6px;flex-wrap:wrap}
+.edit select,.edit input{min-height:40px}.edit button{min-height:40px;padding:0 12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.note{color:var(--soft);font-size:14px;margin-top:12px}
+.offer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px;flex-wrap:wrap}
+.offer h2{font:800 22px Tajawal,sans-serif;margin:0}.offer p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.sw{position:relative;width:72px;height:40px;border-radius:999px;background:var(--line);padding:0;flex:none}
+.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0003;transition:inset-inline-start .2s}
+.push{margin:0 0 18px}.push h2{font:800 22px Tajawal,sans-serif;margin:0 0 4px}
+.push form{display:grid;gap:10px;margin-top:12px}.push input,.push textarea,.push select{width:100%}
+.push textarea{font:16px Tajawal,sans-serif;min-height:96px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;padding:10px 12px;resize:vertical}
+.push .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.push .row select{flex:1 1 200px;width:auto}
+.log{margin-top:14px;font-size:14px}.log li{padding:6px 0;border-bottom:1px solid var(--line);list-style:none}.log ul{margin:0;padding:0}
+.ok{color:#3fa34d}
+.sw[aria-checked=true]{background:#3fa34d}.sw[aria-checked=true]::after{inset-inline-start:36px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}}
+</style>
+</head>
+<body>
+<main>
+ <section id="loginV" class="login card" hidden>
+  <h1>لوحة تحكم حكايا</h1>
+  <p class="sub">للمدير فقط.</p>
+  <form id="lf" novalidate>
+   <input id="u" type="email" autocomplete="username" placeholder="الإيميل (اسم المستخدم)" dir="ltr" style="width:100%;margin-bottom:10px">
+   <input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر" style="width:100%;margin-bottom:10px">
+   <p class="err" id="le"></p>
+   <button type="submit" style="width:100%">دخول</button>
+  </form>
+ </section>
+
+ <section id="mainV" hidden>
+  <div class="top"><div><h1>لوحة تحكم حكايا</h1><p class="sub" id="who"></p></div><button class="ghost" id="out" type="button">خروج</button></div>
+  <div class="stats">
+   <div class="stat"><b id="sT">—</b><span>كل الحسابات</span></div>
+   <div class="stat"><b id="sP">—</b><span>مميز</span></div>
+   <div class="stat plus"><b id="sX">—</b><span>مميز بلس</span></div>
+  </div>
+  <div class="card offer">
+   <div><h2>عرض أول شهر مجاناً</h2><p id="trialT">على الاشتراك الشهري. آبل تعطيه لكل شخص مرّة واحدة فقط.</p></div>
+   <button class="sw" id="trial" type="button" role="switch" aria-checked="false" aria-label="عرض أول شهر مجاناً"></button>
+  </div>
+  <div class="card push">
+   <h2>إرسال إشعار</h2><p class="sub" style="margin:0" id="pushN">يصل لكل من نزّل التطبيق ووافق على الإشعارات.</p>
+   <form id="pf" novalidate>
+    <input id="pt" maxlength="80" placeholder="العنوان (مثلاً: قصة جديدة الليلة 🌙)">
+    <textarea id="pb" maxlength="300" placeholder="نص الرسالة"></textarea>
+    <div class="row"><select id="pa" aria-label="لمن"><option value="all">الكل</option><option value="paid">المشتركون فقط</option><option value="free">غير المشتركين فقط</option></select>
+    <button type="submit" id="ps">إرسال</button></div>
+    <p class="err" id="pe"></p>
+   </form>
+   <div class="log"><b>آخر الرسائل</b><ul id="pl"></ul></div>
+  </div>
+  <div class="card">
+   <div class="bar"><input id="q" type="search" placeholder="ابحث بالإيميل" dir="ltr"><button id="go" type="button">بحث</button></div>
+   <table class="stack"><thead><tr><th>الإيميل</th><th>الاشتراك</th><th>ينتهي</th><th>المصدر</th><th>تغيير</th></tr></thead><tbody id="rows"></tbody></table>
+   <p class="note">الاشتراكات من المتجر تُحفظ تلقائياً. التغيير من هنا يدوي (هدية أو تجربة): اختر النوع، وتاريخ الانتهاء أو اتركه فارغاً بلا نهاية.</p>
+  </div>
+ </section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script>{
+const URL_='https://sjgaglrissnamzagldcu.supabase.co', KEY='sb_publishable_IYTmYjS-CVmJo02fZ3z71Q_tULjk5SU';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAME={free:'مجاني',premium:'مميز',plus:'مميز بلس'}, SRC={apple:'آبل',google:'غوغل',admin:'يدوي'};
+const sb=window.supabase.createClient(URL_,KEY,{auth:{persistSession:true}});
+let rows=[];
+async function boot(){
+ const {data}=await sb.auth.getSession();
+ if(!data.session){$('loginV').hidden=false;$('mainV').hidden=true;return}
+ const st=await sb.rpc('hk_admin_stats');
+ if(st.error){await sb.auth.signOut();$('le').textContent='هذا الحساب ليس حساب مدير.';$('loginV').hidden=false;$('mainV').hidden=true;return}
+ $('loginV').hidden=true;$('mainV').hidden=false;$('who').textContent=data.session.user.email;
+ $('sT').textContent=st.data.total;$('sP').textContent=st.data.premium;$('sX').textContent=st.data.plus;
+ pushInfo();
+ const cf=await sb.rpc('hk_get_config');
+ if(!cf.error)$('trial').setAttribute('aria-checked',cf.data.trial===true);
+ load();
+}
+const AUD={all:'الكل',paid:'المشتركون',free:'غير المشتركين'};
+async function pushInfo(){const {data,error}=await sb.rpc('hk_admin_push_info');if(error)return;
+ $('pushN').textContent=`أجهزة مسجّلة: ${data.all}، منها ${data.paid} لمشتركين.`;
+ $('pl').innerHTML=data.log.length?data.log.map(l=>`<li><b>${esc(l.title)}</b> · ${esc(AUD[l.audience]||l.audience)} · وصلت ${l.sent}${l.failed?`، لم تصل ${l.failed}`:''} · ${esc(new Date(l.created_at).toLocaleString('ar'))}<br>${esc(l.body)}</li>`).join(''):'<li>لم تُرسل رسائل بعد.</li>'}
+$('pf').onsubmit=async e=>{e.preventDefault();const t=$('pt').value.trim(),b=$('pb').value.trim();
+ if(!t||!b){$('pe').textContent='اكتب العنوان والنص.';return}
+ if($('ps').dataset.sure!=='1'){$('ps').dataset.sure='1';$('ps').textContent='تأكيد الإرسال إلى '+AUD[$('pa').value];return}
+ $('ps').disabled=true;$('ps').textContent='يُرسل…';$('pe').textContent='';
+ const {data,error}=await sb.functions.invoke('hk-push',{body:{title:t,body:b,audience:$('pa').value}});
+ $('ps').disabled=false;$('ps').dataset.sure='';$('ps').textContent='إرسال';
+ if(error){$('pe').textContent='لم تُرسل. حاول مرّة ثانية.';return}
+ $('pe').innerHTML=`<span class="ok">أُرسلت ✔ وصلت إلى ${data.sent} جهاز${data.failed?`، ولم تصل إلى ${data.failed}`:''}.</span>`+(data.notes&&data.notes.length?' بعض المفاتيح ناقصة على الخادم.':'');
+ $('pt').value='';$('pb').value='';pushInfo()};
+$('trial').onclick=async()=>{const b=$('trial'),on=b.getAttribute('aria-checked')!=='true';b.disabled=true;
+ const {error}=await sb.rpc('hk_admin_set_config',{k:'trial',v:on});b.disabled=false;
+ if(error){$('trialT').textContent='لم يُحفظ. حاول مرّة ثانية.';return}
+ b.setAttribute('aria-checked',on);$('trialT').textContent=on?'العرض شغّال الآن: يظهر في التطبيق على الاشتراك الشهري.':'العرض متوقّف: يظهر الاشتراك الشهري العادي.'};
+async function load(){
+ const {data,error}=await sb.rpc('hk_admin_list',{q:$('q').value.trim(),lim:300});
+ if(error){$('rows').innerHTML='<tr><td colspan="5">تعذّر التحميل.</td></tr>';return}
+ rows=data;
+ $('rows').innerHTML=data.length?data.map((r,i)=>{
+  const exp=r.plan_until?new Date(r.plan_until):null, live=!exp||exp>new Date(), plan=live?r.plan:'free';
+  return `<tr><td class="mail">${esc(r.email)}</td><td><span class="pill ${esc(plan)}">${NAME[plan]||esc(plan)}</span></td>
+   <td>${exp?esc(exp.toLocaleDateString('ar')):'—'}</td><td>${esc(SRC[r.source]||'—')}</td>
+   <td><div class="edit"><select id="p${i}" aria-label="النوع"><option value="free">مجاني</option><option value="premium">مميز</option><option value="plus">مميز بلس</option></select>
+   <input id="d${i}" type="date" aria-label="ينتهي"><button type="button" data-i="${i}">حفظ</button></div></td></tr>`}).join('')
+  :'<tr><td colspan="5">لا توجد حسابات.</td></tr>';
+ data.forEach((r,i)=>{$('p'+i).value=r.plan;if(r.plan_until)$('d'+i).value=r.plan_until.slice(0,10)});
+}
+$('rows').onclick=async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i,d=$('d'+i).value;
+ b.textContent='…';const {error}=await sb.rpc('hk_admin_set_plan',{uid:rows[i].id,new_plan:$('p'+i).value,until:d?new Date(d+'T23:59:59').toISOString():null});
+ b.textContent=error?'خطأ':'تمّ ✔';setTimeout(boot,700)};
+$('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='لحظات…';
+ const {error}=await sb.auth.signInWithPassword({email:$('u').value.trim(),password:$('pw').value});
+ $('le').textContent=error?'الإيميل أو كلمة السر غير صحيحة.':'';if(!error)boot()};
+$('out').onclick=async()=>{await sb.auth.signOut();boot()};
+$('go').onclick=load;$('q').onkeydown=e=>{if(e.key==='Enter')load()};
+boot();
+}</script>
+</body>
+</html>
