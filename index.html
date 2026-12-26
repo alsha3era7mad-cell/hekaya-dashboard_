@@ -74,6 +74,10 @@ td.mail{direction:ltr;text-align:right;overflow-wrap:anywhere}
    <div><h2>عرض أول شهر مجاناً</h2><p id="trialT">على الاشتراك الشهري. آبل تعطيه لكل شخص مرّة واحدة فقط.</p></div>
    <button class="sw" id="trial" type="button" role="switch" aria-checked="false" aria-label="عرض أول شهر مجاناً"></button>
   </div>
+  <div class="card offer">
+   <div><h2>«اكتب قصتك»: عدد القصص لكل مشترك شهرياً</h2><p id="limT">في «مميز بلس». كل قصّة تكلّف كتابةً وتسجيلاً صوتيّاً.</p></div>
+   <div class="row" style="display:flex;gap:8px;align-items:center"><input id="lim" type="number" min="0" max="50" style="width:90px" aria-label="العدد"><button id="limS" type="button">حفظ</button></div>
+  </div>
   <div class="card push">
    <h2>إرسال إشعار</h2><p class="sub" style="margin:0" id="pushN">يصل لكل من نزّل التطبيق ووافق على الإشعارات.</p>
    <form id="pf" novalidate>
@@ -109,7 +113,7 @@ async function boot(){
  $('sT').textContent=st.data.total;$('sP').textContent=st.data.premium;$('sX').textContent=st.data.plus;
  pushInfo();
  const cf=await sb.rpc('hk_get_config');
- if(!cf.error)$('trial').setAttribute('aria-checked',cf.data.trial===true);
+ if(!cf.error){$('trial').setAttribute('aria-checked',cf.data.trial===true);$('lim').value=cf.data.custom_limit??5}
  load();
 }
 const AUD={all:'الكل',paid:'المشتركون',free:'غير المشتركين'};
@@ -125,6 +129,7 @@ $('pf').onsubmit=async e=>{e.preventDefault();const t=$('pt').value.trim(),b=$('
  if(error){$('pe').textContent='لم تُرسل. حاول مرّة ثانية.';return}
  $('pe').innerHTML=`<span class="ok">أُرسلت ✔ وصلت إلى ${data.sent} جهاز${data.failed?`، ولم تصل إلى ${data.failed}`:''}.</span>`+(data.notes&&data.notes.length?' بعض المفاتيح ناقصة على الخادم.':'');
  $('pt').value='';$('pb').value='';pushInfo()};
+$('limS').onclick=async()=>{const v=Math.max(0,Math.min(50,parseInt($('lim').value,10)||0));const {error}=await sb.rpc('hk_admin_set_config',{k:'custom_limit',v});$('limT').textContent=error?'لم يُحفظ. حاول مرّة ثانية.':`تمّ ✔ كل مشترك يكتب حتى ${v} قصص في الشهر.`};
 $('trial').onclick=async()=>{const b=$('trial'),on=b.getAttribute('aria-checked')!=='true';b.disabled=true;
  const {error}=await sb.rpc('hk_admin_set_config',{k:'trial',v:on});b.disabled=false;
  if(error){$('trialT').textContent='لم يُحفظ. حاول مرّة ثانية.';return}
